@@ -21,9 +21,9 @@ variable "os_region" {
   default = "RegionOne"
 }
 
-variable "student_suffix" {
+variable "name_suffix" {
   type        = string
-  description = "Фамилия/логин студента для DNS-зоны"
+  description = "Суффикс DNS-зоны"
 }
 
 variable "dns_admin_email" {

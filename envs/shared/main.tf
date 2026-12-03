@@ -20,7 +20,7 @@ module "loadbalancer" {
 
 module "dns" {
   source      = "../../modules/dns"
-  zone_name   = "hw9-${var.student_suffix}.ru"
+  zone_name   = "app-${var.name_suffix}.ru"
   admin_email = var.dns_admin_email
 
   records = {
@@ -33,7 +33,7 @@ module "dns" {
     prod_www = {
       type  = "CNAME"
       name  = "www.prod"
-      value = "prod.hw9-${var.student_suffix}.ru."
+      value = "prod.app-${var.name_suffix}.ru."
       ttl   = 60
     }
     dev_a = {
@@ -45,7 +45,7 @@ module "dns" {
     dev_www = {
       type  = "CNAME"
       name  = "www.dev"
-      value = "dev.hw9-${var.student_suffix}.ru."
+      value = "dev.app-${var.name_suffix}.ru."
       ttl   = 60
     }
   }

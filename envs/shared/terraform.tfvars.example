@@ -1,5 +1,5 @@
 os_username   = "YOUR_USERNAME"
 os_password   = "YOUR_PASSWORD"
 os_project_id = "YOUR_PROJECT_ID"
-student_suffix = "aleshina"
+name_suffix = "example"
 dns_admin_email = "admin@example.com"

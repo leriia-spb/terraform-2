@@ -1,4 +1,4 @@
-# HW9: Terraform Infrastructure
+# Terraform-инфраструктура в VK Cloud
 
 Инфраструктура в VK Cloud на базе Terraform с балансировкой нагрузки, DNS и двумя окружениями (prod/dev).
 
@@ -14,7 +14,7 @@
                   │                 │   └──────┬──────┘                                           │
                   │ DNS             │          │                                                  │
     ┌─────────────▼──────────┐      │   ┌──────┴─────────────────────────────────────────────┐    │
-    │  hw9-aleshina.ru       │      │   │                                                    │    │
+    │  app-example.ru        │      │   │                                                    │    │
     │  ├─ prod → FIP         │      │   │  ┌─────────────────┐  ┌─────────────────┐         │    │
     │  ├─ www.prod → prod    │      │   │  │  prod-listener  │  │  dev-listener   │         │    │
     │  ├─ dev → FIP          │      │   │  │  (port 80)      │  │  (port 8080)    │         │    │
@@ -80,15 +80,15 @@ export AWS_SECRET_ACCESS_KEY="<s3 secret key>"
 
 ```bash
 # Склонировать репозиторий
-git clone <repo-url>
-cd hw9
+git clone https://github.com/leriia-spb/terraform-2.git
+cd terraform-2
 
 # Создать terraform.tfvars из примеров
 cp envs/shared/terraform.tfvars.example envs/shared/terraform.tfvars
 cp envs/prod/terraform.tfvars.example envs/prod/terraform.tfvars
 cp envs/dev/terraform.tfvars.example envs/dev/terraform.tfvars
 
-# Отредактировать значения в terraform.tfvars
+# Отредактировать значения в terraform.tfvars; name_suffix в shared задаёт имя DNS-зоны
 # Узнать имя SSH-ключа: openstack keypair list
 ```
 
@@ -154,10 +154,10 @@ cd ../shared   && terraform destroy
 ## Структура проекта
 
 ```
-hw9/
+terraform-2/
 ├── .gitignore
 ├── README.md
-├── ИНСТРУКЦИЯ.md
+├── docs/graph.png
 ├── envs/
 │   ├── shared/          # Общая инфраструктура (LB, DNS, router)
 │   ├── prod/            # Prod-окружение
@@ -179,12 +179,3 @@ hw9/
     └── network.tftest.hcl
 ```
 
-## Критерии оценивания
-
-| Балл | Критерий | Реализация |
-|------|----------|------------|
-| 1 | Балансировка в 2 окружениях | `envs/shared` LB + `envs/prod` listener:80 + `envs/dev` listener:8080 |
-| 2 | Модули + validation | `modules/*`, validation в `modules/network/variables.tf` (cidr), `modules/listener/variables.tf` (port) |
-| 3 | Remote backend S3 | `backend.tf` в каждом окружении, разные `key` |
-| 4 | `terraform_remote_state` | `envs/prod/data.tf`, `envs/dev/data.tf` читают `shared` |
-| 5 | Unit-тест | `tests/network.tftest.hcl` |
